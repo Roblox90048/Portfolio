@@ -4,18 +4,7 @@ title: About
 permalink: /about/
 comments: true
 gallery_images:
-  - missionary.jpg
-  - john_tamara.jpg
-  - tamara_fam.jpg
-  - surf.jpg
-  - john_lora.jpg
-  - lora_fam.jpg
-  - lora_fam2.jpg
-  - pj_party.jpg
-  - trent_family.png
-  - claire.jpg
-  - grandkids.jpg
-  - farm.jpg
+
 ---
 
 <!-- markdownlint-disable MD033 -->
@@ -78,13 +67,19 @@ Flags are not made using Wikipedia videos... hi
 
 Here is what I did do at some places
 
-- 🏫 I went to school I guess
+- 🏫 I went to school at Monterey ridge Elementary for elementary school
+- 🏫 For middle school I had gone to Oak Valley Middle School
+- 🏫 I am currently in Del Norte High School
+- 🏫 I live in San Diego
 
 ### Culture, Family, and Fun
 
 Everything for me, as for many others, revolves around family and faith.
 
-- 67
+- 🏫 I have 2 brothers
+- 🏫 I have a family
+- 🏫 I have a lot of relatives who live in India
+- 🏫 I was born in India
 
 <comment>
 Gallery of Pics
