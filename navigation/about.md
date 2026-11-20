@@ -20,12 +20,12 @@ gallery_images:
 
 <!-- markdownlint-disable MD033 -->
 
-## As a conversation Starter
+## As a conversation Starter XXXX
 
-Here are some places I have lived.
+Here are some places I haven't lived.
 
 <comment>
-Flags are made using Wikipedia images
+Flags are not made using Wikipedia videos... hi
 </comment>
 
 <!-- The OCS grid grammar styles the container; JavaScript uses its id to add locations. -->
@@ -77,9 +77,9 @@ Flags are made using Wikipedia images
     }
 </script>
 
-### Journey through Life
+### Journey through Life XXXX
 
-Here is what I did at those places
+Here is what I did not do at dem places
 
 - 🏫 Lots of Elementary Schools in Tucson, LA, Honolulu, and Glendale (CA)
 - 🏫 Middle and High School in Glendale (CA), Hoover High graduated '77
