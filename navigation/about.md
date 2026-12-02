@@ -3,15 +3,13 @@ layout: post
 title: About
 permalink: /about/
 comments: true
-gallery_images:
-  - missionary.jpg
 ---
 
 <!-- markdownlint-disable MD033 -->
 
 ## As a conversation Starter
 
-Here are some places I have lived.
+Here are some places I have lived!
 
 <comment>
 Flags from google + other sources.
@@ -72,25 +70,6 @@ Here is where I have been and lived:
 
 Everything for me, as for many others, revolves around family and friends.
 
-- 👨‍👩‍👦‍👦 I have 2 brothers (a family of 5)
-- 🇮🇳 I was born in India and have a lot of relatives who live there
-- 💻 I enjoy coding and building projects for this site
-
-<comment>
-Gallery of Pics
-</comment>
-{% comment %}
-Assign the one-per-line front matter list for the gallery iteration.
-{% endcomment %}
-{% assign gallery_images = page.gallery_images %}
-<div class="ocs__grid ocs__grid--gallery">
-  {% comment %}
-  Render one OCS thumbnail for each filename in the list.{% endcomment %}
-  {% for image in gallery_images %}
-  <div class="ocs__grid-cell">
-    <div class="ocs__image-frame ocs__image-frame--cover ocs__image-frame--thumbnail">
-      <img src="{{site.baseurl}}/images/about/{{image}}" alt="Image {{forloop.index}}">
-    </div>
-  </div>
-  {% endfor %}
-</div>
+- 👨 I have 2 other brothers (a family of 5)
+- 🇮 I was born in India and have a lot of relatives who live there
+- 💻 I enjoy coding and building projects for this site!
