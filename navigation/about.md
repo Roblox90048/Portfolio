@@ -96,3 +96,12 @@ Everything for me, as for many others, revolves around family and friends.
 - 👨‍👩‍👦‍👦 I have 2 other brothers (a family of 5)
 - 🇮🇳 I was born in India and have a lot of relatives who live there
 - 💻 I enjoy coding and building projects for this site!
+
+### 2D Gaming & What I Want to Learn
+
+After exploring the 2D gaming examples in class, here is what I want to learn next:
+
+- 🎮 **Sprites & Animation:** How to animate characters using sprite sheets and keyboard controls
+- 🧱 **Collision & Physics:** How games detect when a player hits walls, platforms, or enemies
+- 🗺️ **Game Levels & Scoring:** How to design custom backgrounds, track scores, and build a game loop in JavaScript
+
