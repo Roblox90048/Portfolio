@@ -4,17 +4,17 @@ title: About
 permalink: /about/
 comments: true
 gallery_images:
-
+  - missionary.jpg
 ---
 
 <!-- markdownlint-disable MD033 -->
 
-## As a conversation Starter XXXX
+## As a conversation Starter
 
-Here are some places I haven't lived.
+Here are some places I have lived.
 
 <comment>
-Flags are not made using Wikipedia videos... hi
+Flags from google + other sources.
 </comment>
 
 <!-- The OCS grid grammar styles the container; JavaScript uses its id to add locations. -->
@@ -24,62 +24,57 @@ Flags are not made using Wikipedia videos... hi
 
 <script>
     // 1. Make a connection to the HTML container defined in the HTML div
-    var container = document.getElementById("grid_container"); // This container connects to the HTML div
+    var container = document.getElementById("grid_container");
 
     // 2. Define a JavaScript object for our http source and our data rows for the Living in the World grid
     var http_source = "https://upload.wikimedia.org/wikipedia/commons/";
     var living_in_the_world = [
         {"flag": "0/01/Flag_of_California.svg", "greeting": "Hey", "description": "California - forever"},
+        {"flag": "4/41/Flag_of_India.svg", "greeting": "Namaste", "description": "Born in India"},
     ];
 
     // 3a. The OCS card grid adjusts its columns to the available space.
 
     // 3b. Build grid items inside of our container for each row of data
     for (const location of living_in_the_world) {
-        // Create a grid cell for each location
         var gridItem = document.createElement("div");
         gridItem.className = "ocs__grid-cell";
-        // Add "img" HTML tag for the flag
+
         var img = document.createElement("img");
         img.className = "ocs__image-frame ocs__image-frame--thumbnail";
-        img.src = http_source + location.flag; // concatenate the source and flag
-        img.alt = location.flag + " Flag"; // add alt text for accessibility
+        img.src = http_source + location.flag;
+        img.alt = location.flag + " Flag";
 
-        // Add "p" HTML tag for the description
         var description = document.createElement("p");
-        description.textContent = location.description; // extract the description
+        description.textContent = location.description;
 
-        // Add "p" HTML tag for the greeting
         var greeting = document.createElement("p");
-        greeting.textContent = location.greeting;  // extract the greeting
+        greeting.textContent = location.greeting;
 
-        // Append img and p HTML tags to the grid item DIV
         gridItem.appendChild(img);
         gridItem.appendChild(description);
         gridItem.appendChild(greeting);
 
-        // Append the grid item DIV to the container DIV
         container.appendChild(gridItem);
     }
 </script>
 
-### Journey through Life XXXX
+### Journey through Life
 
-Here is what I did do at some places
+Here is where I have been and lived:
 
-- 🏫 I went to school at Monterey ridge Elementary for elementary school
-- 🏫 For middle school I had gone to Oak Valley Middle School
-- 🏫 I am currently in Del Norte High School
-- 🏫 I live in San Diego
+- 🏫 I went to Monterey Ridge Elementary for elementary school
+- 🏫 For middle school I went to Oak Valley Middle School
+- 🏫 I am currently at Del Norte High School
+- 🏙️ I live in San Diego
 
 ### Culture, Family, and Fun
 
-Everything for me, as for many others, revolves around family and faith.
+Everything for me, as for many others, revolves around family and friends.
 
-- 🏫 I have 2 brothers
-- 🏫 I have a family
-- 🏫 I have a lot of relatives who live in India
-- 🏫 I was born in India
+- 👨‍👩‍👦‍👦 I have 2 brothers (a family of 5)
+- 🇮🇳 I was born in India and have a lot of relatives who live there
+- 💻 I enjoy coding and building projects for this site
 
 <comment>
 Gallery of Pics
