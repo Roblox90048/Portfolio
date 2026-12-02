@@ -87,7 +87,7 @@ Here are some places I have visited and places I want to visit!
         gridItem.className = "ocs__grid-cell";
 
         var img = document.createElement("img");
-        img.className = "ocs__image-frame ocs__image-frame--cover ocs__image-frame--thumbnail";
+        img.className = "ocs__image-frame ocs__image-frame--thumbnail";
         img.src = base_url + place.image;
         img.alt = place.title;
 
