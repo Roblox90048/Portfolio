@@ -15,10 +15,10 @@ Here are some places I have lived.
 
 <script>
     var container = document.getElementById("grid_container");
-    var http_source = "https://wikimedia.org";
+    var base_url = "{{site.baseurl}}/images/about/";
     var living_in_the_world = [
-        {"flag": "0/01/Flag_of_California.svg", "greeting": "Hey", "description": "California - forever"},
-        {"flag": "4/41/Flag_of_India.svg", "greeting": "Namaste", "description": "Born in India"},
+        {"flag": "ca_flag.svg", "greeting": "Hey", "description": "California - forever"},
+        {"flag": "in_flag.svg", "greeting": "Namaste", "description": "Born in India"},
     ];
 
     for (const location of living_in_the_world) {
@@ -27,7 +27,7 @@ Here are some places I have lived.
 
         var img = document.createElement("img");
         img.className = "ocs__image-frame ocs__image-frame--thumbnail";
-        img.src = http_source + location.flag;
+        img.src = base_url + location.flag;
         img.alt = location.description;
 
         var description = document.createElement("p");
@@ -57,7 +57,7 @@ Click a button below to filter my travel list using JavaScript!
 
 <script>
     var visitContainer = document.getElementById("visit_grid_container");
-    var base_url = "/portfolio/images/about/";
+    var base_url = "{{site.baseurl}}/images/about/";
 
     var places_to_visit = [
         {
