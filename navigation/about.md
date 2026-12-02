@@ -9,7 +9,7 @@ comments: true
 
 ## As a conversation Starter
 
-Here are some places I have lived!
+Here are some places I have lived.
 
 <comment>
 Flags from google + other sources.
@@ -54,6 +54,58 @@ Flags from google + other sources.
         gridItem.appendChild(greeting);
 
         container.appendChild(gridItem);
+    }
+</script>
+
+## Places I Have Visited & Want to Visit
+
+Here are some places I have visited and places I want to visit!
+
+<div class="ocs__grid ocs__grid--card" id="visit_grid_container">
+    <!-- content will be added here by JavaScript -->
+</div>
+
+<script>
+    var visitContainer = document.getElementById("visit_grid_container");
+
+    var places_to_visit = [
+        {
+            "image": "https://wikimedia.org",
+            "title": "Washington, D.C. & U.S. Capitol",
+            "status": "Visited"
+        },
+        {
+            "image": "https://wikimedia.org",
+            "title": "Paris, France — Eiffel Tower",
+            "status": "Want to Visit"
+        },
+        {
+            "image": "https://wikimedia.org",
+            "title": "Mount Everest",
+            "status": "Want to Visit"
+        }
+    ];
+
+    for (const place of places_to_visit) {
+        var gridItem = document.createElement("div");
+        gridItem.className = "ocs__grid-cell";
+
+        var img = document.createElement("img");
+        img.className = "ocs__image-frame ocs__image-frame--cover ocs__image-frame--thumbnail";
+        img.src = place.image;
+        img.alt = place.title;
+
+        var title = document.createElement("p");
+        title.textContent = place.title;
+
+        var status = document.createElement("p");
+        status.textContent = place.status;
+
+        gridItem.appendChild(img);
+        gridItem.appendChild(title);
+        gridItem.appendChild(status);
+
+        visitContainer.appendChild(gridItem);
     }
 </script>
 
