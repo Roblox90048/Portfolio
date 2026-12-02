@@ -21,19 +21,14 @@ Flags from google + other sources.
 </div>
 
 <script>
-    // 1. Make a connection to the HTML container defined in the HTML div
     var container = document.getElementById("grid_container");
 
-    // 2. Define a JavaScript object for our http source and our data rows for the Living in the World grid
     var http_source = "https://upload.wikimedia.org/wikipedia/commons/";
     var living_in_the_world = [
         {"flag": "0/01/Flag_of_California.svg", "greeting": "Hey", "description": "California - forever"},
         {"flag": "4/41/Flag_of_India.svg", "greeting": "Namaste", "description": "Born in India"},
     ];
 
-    // 3a. The OCS card grid adjusts its columns to the available space.
-
-    // 3b. Build grid items inside of our container for each row of data
     for (const location of living_in_the_world) {
         var gridItem = document.createElement("div");
         gridItem.className = "ocs__grid-cell";
@@ -67,20 +62,21 @@ Here are some places I have visited and places I want to visit!
 
 <script>
     var visitContainer = document.getElementById("visit_grid_container");
+    var base_url = "{{site.baseurl}}/images/about/";
 
     var places_to_visit = [
         {
-            "image": "https://wikimedia.org",
+            "image": "capitol.jpg",
             "title": "Washington, D.C. & U.S. Capitol",
             "status": "Visited"
         },
         {
-            "image": "https://wikimedia.org",
+            "image": "eiffel_tower.jpg",
             "title": "Paris, France — Eiffel Tower",
             "status": "Want to Visit"
         },
         {
-            "image": "https://wikimedia.org",
+            "image": "mount_everest.jpg",
             "title": "Mount Everest",
             "status": "Want to Visit"
         }
@@ -92,7 +88,7 @@ Here are some places I have visited and places I want to visit!
 
         var img = document.createElement("img");
         img.className = "ocs__image-frame ocs__image-frame--cover ocs__image-frame--thumbnail";
-        img.src = place.image;
+        img.src = base_url + place.image;
         img.alt = place.title;
 
         var title = document.createElement("p");
@@ -122,6 +118,6 @@ Here is where I have been and lived:
 
 Everything for me, as for many others, revolves around family and friends.
 
-- 👨 I have 2 other brothers (a family of 5)
-- 🇮 I was born in India and have a lot of relatives who live there
+- 👨‍👩‍👦‍👦 I have 2 other brothers (a family of 5)
+- 🇮🇳 I was born in India and have a lot of relatives who live there
 - 💻 I enjoy coding and building projects for this site!
