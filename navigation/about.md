@@ -23,10 +23,10 @@ Flags from google + other sources.
 <script>
     var container = document.getElementById("grid_container");
 
-    var http_source = "https://upload.wikimedia.org/wikipedia/commons/";
+    var base_url = "{{site.baseurl}}/images/about/";
     var living_in_the_world = [
-        {"flag": "0/01/Flag_of_California.svg", "greeting": "Hey", "description": "California - forever"},
-        {"flag": "4/41/Flag_of_India.svg", "greeting": "Namaste", "description": "Born in India"},
+        {"flag": "ca_flag.svg", "greeting": "Hey", "description": "California - forever"},
+        {"flag": "in_flag.svg", "greeting": "Namaste", "description": "Born in India"},
     ];
 
     for (const location of living_in_the_world) {
@@ -35,8 +35,8 @@ Flags from google + other sources.
 
         var img = document.createElement("img");
         img.className = "ocs__image-frame ocs__image-frame--thumbnail";
-        img.src = http_source + location.flag;
-        img.alt = location.flag + " Flag";
+        img.src = base_url + location.flag;
+        img.alt = location.description;
 
         var description = document.createElement("p");
         description.textContent = location.description;
