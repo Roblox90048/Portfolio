@@ -66,10 +66,16 @@ Everything for me, as for many others, revolves around family and friends.
 -  I was born in India and have a lot of relatives who live there
 -  I enjoy coding and building projects for this site, and learning from Mr.Mortensen
 
+- Some fun facts about me!
+- I swim professionally like in club
+- I love to play soccer, for fun
+- I like to cube, and my best time is around 45 seconds
+- I like to play videogames with my brothers
+
 ### 2D Gaming & What I Want to Learn
 
 After exploring the 2D gaming examples in class, here is what I want to learn next:
-
+-  **Reason** I joined this class because I love working with computers and fixing things, and I love video games a lot!
 -  **Sprites & Animation:** How to animate characters using sprites and keyboard controls (wasd)
 -  **Collision & Physics:** How games detect when a player hits walls, platforms, or enemies for videogames
 -  **Game Levels & Scoring:** How to design custom backgrounds, track scores, and build a game loop in JavaScript
