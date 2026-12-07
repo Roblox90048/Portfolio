@@ -1,5 +1,4 @@
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
-name: Deploy Jekyll with GitHub Pages dependencies preinstalled
+name: Deploy Jekyll site to GitHub Pages
 
 on:
   push:
@@ -15,101 +14,28 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
-      # 🔧 FIX 1 — GitHub Pages supports Ruby 3.0, not 3.1
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.0'
           bundler-cache: true
 
-      - name: Install Jekyll and dependencies
+      - name: Install dependencies
         run: |
           gem install bundler
           bundle install
 
-      - name: Install Python dependencies
+      - name: Build Jekyll site
         run: |
-          python -m venv venv
-          source venv/bin/activate
-          pip install -r requirements.txt
+          bundle exec jekyll build --trace --verbose
 
-      - name: Build registered projects
-        run: |
-          make build-registered-projects
-          make build-registered-docs
-
-      - name: Verify registered docs output
-        run: |
-          if [ -d "_posts/projects" ]; then
-            DOC_COUNT=$(find _posts/projects -type f -name '*.md' | wc -l | tr -d ' ')
-            echo "Registered project docs found: ${DOC_COUNT}"
-            if [ "${DOC_COUNT}" -gt 0 ]; then
-              echo "Sample generated docs:"
-              find _posts/projects -type f -name '*.md' | sort | head -20
-            else
-              echo "No markdown docs found under _posts/projects"
-            fi
-          else
-            echo "_posts/projects directory not found"
-          fi
-
-      - name: Execute notebook conversion script
-        run: |
-          source venv/bin/activate
-          python scripts/convert_notebooks.py
-
-      - name: Execute DOCX conversion script
-        run: |
-          source venv/bin/activate
-          if [ -d "_docx" ] && [ "$(ls -A _docx 2>/dev/null)" ]; then
-            echo "Converting DOCX files..."
-            python scripts/convert_docx.py
-          else
-            echo "No DOCX files found, skipping conversion"
-          fi
-
-      - name: Split multi-course files
-        run: |
-          source venv/bin/activate
-          python scripts/split_multi_course_files.py
-
-      - name: Compute and apply baseurl
-        run: |
-          REPO="${{ github.repository }}"
-          OWNER=$(echo "$REPO" | cut -d'/' -f1)
-          NAME=$(echo "$REPO" | cut -d'/' -f2)
-          if [ -f "CNAME" ]; then
-            BASEURL=""
-          elif [[ "$NAME" == "$OWNER.github.io" ]]; then
-            BASEURL=""
-          elif [[ "${{ github.repository }}" = "Open-Coding-Society/pages" ]]; then
-            BASEURL=""
-          else
-            BASEURL="/$NAME"
-          fi
-          echo "baseurl: \"$BASEURL\"" > _config.override.yml
-
-      - name: Generate dynamic SASS imports
-        run: |
-          source venv/bin/activate
-          python scripts/generate_sass_imports.py
-
-      # 🔧 FIX 2 — Add verbose Jekyll logging so you can see the real error
-      - name: Build with Jekyll (debug)
-        run: |
-          bundle exec jekyll build --trace --verbose --config _config.yml,_config.override.yml
-
-      # 🔧 FIX 3 — Fail early if _site was not created
       - name: Verify Jekyll output
         run: |
           if [ ! -d "_site" ]; then
@@ -118,17 +44,17 @@ jobs:
           fi
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
   deploy:
-    environment:
-      name: github-pages-deployment
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
