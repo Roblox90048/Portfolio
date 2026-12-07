@@ -2,21 +2,15 @@
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -25,31 +19,34 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      # 🔧 FIX 1 — GitHub Pages supports Ruby 3.0, not 3.1
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.1' # Set this to your desired Ruby version
+          ruby-version: '3.0'
           bundler-cache: true
+
       - name: Install Jekyll and dependencies
         run: |
           gem install bundler
           bundle install
+
       - name: Install Python dependencies
         run: |
-          python -m venv venv  # Create virtual environment
-          source venv/bin/activate  # Activate the virtual environment
-          pip install -r requirements.txt  # Install Python packages
+          python -m venv venv
+          source venv/bin/activate
+          pip install -r requirements.txt
 
       - name: Build registered projects
         run: |
-          make build-registered-projects  # Distribute all registered project files to Jekyll locations
-          make build-registered-docs  # Distribute all registered documentation files to Jekyll locations  
+          make build-registered-projects
+          make build-registered-docs
 
       - name: Verify registered docs output
         run: |
@@ -68,33 +65,31 @@ jobs:
 
       - name: Execute notebook conversion script
         run: |
-          source venv/bin/activate  # Activate virtual environment
-          python scripts/convert_notebooks.py  # Run notebook conversion
-          
+          source venv/bin/activate
+          python scripts/convert_notebooks.py
+
       - name: Execute DOCX conversion script
         run: |
-          source venv/bin/activate  # Activate virtual environment
+          source venv/bin/activate
           if [ -d "_docx" ] && [ "$(ls -A _docx 2>/dev/null)" ]; then
             echo "Converting DOCX files..."
-            python scripts/convert_docx.py  # Run DOCX conversion
+            python scripts/convert_docx.py
           else
             echo "No DOCX files found, skipping conversion"
           fi
 
       - name: Split multi-course files
         run: |
-          source venv/bin/activate  # Activate virtual environment
-          python scripts/split_multi_course_files.py  # Run course splitting
+          source venv/bin/activate
+          python scripts/split_multi_course_files.py
+
       - name: Compute and apply baseurl
         run: |
           REPO="${{ github.repository }}"
           OWNER=$(echo "$REPO" | cut -d'/' -f1)
           NAME=$(echo "$REPO" | cut -d'/' -f2)
-
-          # Check if custom domain is configured via CNAME file
           if [ -f "CNAME" ]; then
             BASEURL=""
-            echo "Custom domain detected (CNAME file exists), using empty baseurl"
           elif [[ "$NAME" == "$OWNER.github.io" ]]; then
             BASEURL=""
           elif [[ "${{ github.repository }}" = "Open-Coding-Society/pages" ]]; then
@@ -102,7 +97,6 @@ jobs:
           else
             BASEURL="/$NAME"
           fi
-
           echo "baseurl: \"$BASEURL\"" > _config.override.yml
 
       - name: Generate dynamic SASS imports
@@ -110,16 +104,24 @@ jobs:
           source venv/bin/activate
           python scripts/generate_sass_imports.py
 
-      - name: Build with Jekyll
+      # 🔧 FIX 2 — Add verbose Jekyll logging so you can see the real error
+      - name: Build with Jekyll (debug)
         run: |
-          bundle exec jekyll build --config _config.yml,_config.override.yml
+          bundle exec jekyll build --trace --verbose --config _config.yml,_config.override.yml
+
+      # 🔧 FIX 3 — Fail early if _site was not created
+      - name: Verify Jekyll output
+        run: |
+          if [ ! -d "_site" ]; then
+            echo "ERROR: _site directory not found. Jekyll build failed."
+            exit 1
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
-  # Deployment job
   deploy:
     environment:
       name: github-pages-deployment
