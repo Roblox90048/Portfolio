@@ -65,6 +65,23 @@ Everything for me, as for many others, revolves around family and friends.
 -  I have 2 other brothers, one in middle school and one in elementary. (a family of 5)
 -  I was born in India and have a lot of relatives who live there
 -  I enjoy coding and building projects for this site, and learning from Mr.Mortensen
+   
+   <div class="ocs__grid ocs__grid--card" id="fun_grid_container">
+    <div class="ocs__grid-cell">
+        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_2875.jpeg" alt="Photo 1 description">
+        <p>Family Photos</p>
+    </div>
+
+    <div class="ocs__grid-cell">
+        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_3351.jpeg" alt="Photo 2 description">
+        <p>Family Photos</p>
+    </div>
+
+    <div class="ocs__grid-cell">
+        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_3432.jpeg" alt="Photo 3 description">
+        <p>Family Photos</p>
+    </div>
+</div>
 
 - Some fun facts about me!
 - I swim professionally like in club
@@ -96,4 +113,4 @@ After exploring the 2D gaming examples in class, here is what I want to learn ne
       ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
        ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ 
        ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ 
-       ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
+       ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ.
