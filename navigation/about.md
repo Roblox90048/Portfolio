@@ -62,23 +62,23 @@ Here is where I have been and lived:
 
 Everything for me, as for many others, revolves around family and friends.
 
--  I have 2 other brothers, one in middle school and one in elementary. (a family of 5)
--  I was born in India and have a lot of relatives who live there
--  I enjoy coding and building projects for this site, and learning from Mr.Mortensen
-   
-   <div class="ocs__grid ocs__grid--card" id="fun_grid_container">
+- I have 2 other brothers, one in middle school and one in elementary. (a family of 5)
+- I was born in India and have a lot of relatives who live there
+- I enjoy coding and building projects for this site, and learning from Mr.Mortensen
+
+<div class="ocs__grid ocs__grid--card" id="fun_grid_container">
     <div class="ocs__grid-cell">
-        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_2875.jpeg" alt="Photo 1 description">
+        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_2875.jpeg" alt="Family Photo 1">
         <p>Family Photos</p>
     </div>
 
     <div class="ocs__grid-cell">
-        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_3351.jpeg" alt="Photo 2 description">
+        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_3351.jpeg" alt="Family Photo 2">
         <p>Family Photos</p>
     </div>
 
     <div class="ocs__grid-cell">
-        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_3432.jpeg" alt="Photo 3 description">
+        <img class="ocs__image-frame ocs__image-frame--thumbnail" src="{{site.baseurl}}/images/about/IMG_3432.jpeg" alt="Family Photo 3">
         <p>Family Photos</p>
     </div>
 </div>
@@ -92,25 +92,8 @@ Everything for me, as for many others, revolves around family and friends.
 ### 2D Gaming & What I Want to Learn
 
 After exploring the 2D gaming examples in class, here is what I want to learn next:
--  **Reason** I joined this class because I love working with computers and fixing things, and I love video games a lot!
--  **Sprites & Animation:** How to animate characters using sprites and keyboard controls (wasd)
--  **Collision & Physics:** How games detect when a player hits walls, platforms, or enemies for videogames
--  **Game Levels & Scoring:** How to design custom backgrounds, track scores, and build a game loop in JavaScript
--  **Graphics:** How to design custom backgrounds, 3d realistic graphics, shadows, etc
-
-
-ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
- ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-  ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-   ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-    ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-     ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-      ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-       ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-        ㅤ ㅤ
-     ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-      ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ 
-      ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ
-       ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ 
-       ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ 
-       ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ ㅤ.
+- **Reason** I joined this class because I love working with computers and fixing things, and I love video games a lot!
+- **Sprites & Animation:** How to animate characters using sprites and keyboard controls (wasd)
+- **Collision & Physics:** How games detect when a player hits walls, platforms, or enemies for videogames
+- **Game Levels & Scoring:** How to design custom backgrounds, track scores, and build a game loop in JavaScript
+- **Graphics:** How to design custom backgrounds, 3d realistic graphics, shadows, etc
