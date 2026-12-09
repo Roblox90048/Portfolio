@@ -1,105 +1,58 @@
 ---
-layout: post 
-title: Portfolio Home 
-hide: true
+layout: home
+title: Portfolio Home
 show_reading_time: false
+permalink: /
 ---
 
-Hi! My name is [Your Full Name]
+Hi! My name is Utkarsh Raj.
 
-### Development Environment
-
-
-<!-- markdownlint-disable MD033 MD046 -->
-
-Hi! My name is [Your Full Name]
-
-## Learning Buttons
-
-> SASS Mixins examples and code, explore these topics by clicking standard OCS SASS buttons.
-
-<div class="ocs__links">
-    <a class="ocs__btn" href="{{site.baseurl}}/github/pages/about_sass_buttons/">
-        Buttons Lesson
-    </a>
-    <a class="ocs__btn" href="https://github.com/Open-Coding-Society/pages/blob/main/_sass/open-coding/mixins/_buttons.scss">
-        Button Mixins
-    </a>
-    <a class="ocs__btn" href="https://github.com/Open-Coding-Society/pages/blob/main/_sass/open-coding/mixins/_container.scss">
-        Container Mixins
-    </a>
+<div id="eng" style="margin-top:16px;background:#1b222c;border:2px solid #c88a2b;border-radius:10px;padding:10px;color:#f3f4f6;font-family:system-ui,sans-serif;">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#232b38;padding:8px;border-radius:8px;margin-bottom:8px;">
+    <button id="play" type="button" style="padding:6px 12px;border:none;border-radius:6px;background:#e09132;color:#111;font-weight:bold;cursor:pointer;">Play</button>
+    <button id="pause" type="button" style="padding:6px 12px;border:none;border-radius:6px;background:#9a7b1c;color:#111;font-weight:bold;cursor:pointer;">Pause</button>
+    <button id="stop" type="button" style="padding:6px 12px;border:none;border-radius:6px;background:#991b1b;color:#fff;font-weight:bold;cursor:pointer;">Stop</button>
+    <span style="padding:6px 10px;background:#181e27;border:1px solid #4b5563;border-radius:6px;font-size:13px;">Engine v1.1</span>
+    <select id="lvl" style="padding:6px 10px;background:#181e27;color:#f3f4f6;border:1px solid #4b5563;border-radius:6px;font-size:13px;">
+      <option value="1">Level 1: Christmas Eve</option>
+      <option value="2">Level 2: North Pole Rush</option>
+      <option value="3">Level 3: Santa Workshop</option>
+    </select>
+  </div>
+  <div style="background:#232b38;padding:7px 10px;border-radius:8px;margin-bottom:8px;font-size:13px;">Game Status: <strong id="st">Not Started</strong></div>
+  <div style="min-height:210px;background:#091f13;border:2px solid #c88a2b;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;">
+    <div id="idle" style="color:#d1d5db;">Press <strong>Play</strong> to start Christmas Bell Clicker.</div>
+    <div id="game" style="display:none;color:#fff;">
+      <div style="font-weight:bold;color:#ffd700;margin-bottom:8px;">* CHRISTMAS BELL CLICKER *</div>
+      <div style="margin-bottom:12px;">Gifts: <strong id="g">0</strong> | Elves: <strong id="e">0</strong></div>
+      <button id="bell" type="button" style="width:96px;height:96px;border-radius:50%;border:3px solid gold;background:crimson;color:#ffd700;font-weight:bold;cursor:pointer;margin-bottom:12px;">RING</button><br>
+      <button id="elf" type="button" style="padding:7px 12px;border-radius:7px;border:2px solid gold;background:#14532d;color:#fff;cursor:pointer;">+ Elf (+<span id="r">1</span>/s) - <span id="c">10</span> Gifts</button>
+    </div>
+  </div>
 </div>
 
-## Development Environment
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  let gifts = 0, elves = 0, cost = 10, mode = "stop";
+  const $ = (id) => document.getElementById(id);
+  const mult = () => Number($("lvl").value);
 
-> Coding starts with tools, explore these tools clicking SASS buttons with SVG.
+  const draw = () => {
+    $("g").textContent = gifts;
+    $("e").textContent = elves;
+    $("c").textContent = cost;
+    $("r").textContent = mult();
+    $("bell").disabled = mode !== "run";
+    $("elf").disabled = mode !== "run" || gifts < cost;
+  };
 
-<div class="ocs__links ocs__links--wide">
-    <a class="ocs__btn ocs__btn--icon alert-green" href="https://opencodingsociety.com">
-        <span class="ocs__btn-icon" aria-hidden="true">
-            <img src="{{ '/favicon.ico' | relative_url }}" alt="">
-        </span>
-        <span>OCS</span>
-    </a>
-    <a class="ocs__btn ocs__btn--icon alert-yellow" href="https://github.com/Open-Coding-Society/portfolio">
-        <span class="ocs__btn-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-            </svg>
-        </span>
-        <span>GitHub</span>
-    </a>
-    <a class="ocs__btn ocs__btn--icon alert-red" href="https://vscode.dev/">
-        <span class="ocs__btn-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M11.34 0L5.66 5.39l-2.4-1.8L1.19 4.82v6.36l2.07 1.23 2.4-1.8L11.34 16 15 14.23V1.77L11.34 0zm.59 11.57l-3.86-3.54 3.86-3.54v7.08z"/>
-            </svg>
-        </span>
-        <span>VSCode.dev</span>
-    </a>
-</div>
-
-<br>
-
-## Code Runner Lessons
-
-> Foundations in Tech are essential, click my iridescent buttons to see some of my lesson creations.
-
-<div class="ocs__links">
-    <a class="ocs__btn iridescent" href="{{site.baseurl}}/code/javascript">
-        JS Basics
-    </a>
-    <a class="ocs__btn alert-green iridescent" href="{{site.baseurl}}/game/essentials/variables">
-        JS Variables
-    </a>
-    <a class="ocs__btn alert-yellow iridescent" href="{{site.baseurl}}/navigation/sass">
-       SASS
-    </a>
-    <a class="ocs__btn alert-yellow iridescent" href="{{site.baseurl}}/gamerunner">
-        Gamerunner
-    </a>
-    <a class="ocs__btn alert-red iridescent" href="{{site.baseurl}}/network/stack">
-        Networking
-    </a>
-</div>
-
-<br>
-
-### Class Progress
-
-> Here is my game progress through coding, click multicolor and size buttons to see these in the browser
-
-<div class="ocs__links">
-    <a href="{{site.baseurl}}/snake" class="ocs__btn pill alert-green fill">
-        Snake
-    </a>
-    <a href="{{site.baseurl}}/gamify/parallax" class="ocs__btn small alert-yellow fill">
-        Fish
-    </a>
-    <a href="{{site.baseurl}}/gamify" class="ocs__btn alert-red fill">
-        Gamify
-    </a>
-</div>
-
-<br>
-<!-- markdownlint-enable MD033 MD046 -->
+  $("play").onclick = () => { mode = "run"; $("st").textContent = "Running (Lv " + mult() + ")"; $("idle").style.display = "none"; $("game").style.display = "block"; draw(); };
+  $("pause").onclick = () => { if (mode === "run") { mode = "pause"; $("st").textContent = "Paused"; draw(); } };
+  $("stop").onclick = () => { mode = "stop"; gifts = 0; elves = 0; cost = 10; $("st").textContent = "Not Started"; $("game").style.display = "none"; $("idle").style.display = "block"; draw(); };
+  $("lvl").onchange = () => { if (mode === "run") $("st").textContent = "Running (Lv " + mult() + ")"; draw(); };
+  $("bell").onclick = () => { if (mode === "run") { gifts += mult(); draw(); } };
+  $("elf").onclick = () => { if (mode === "run" && gifts >= cost) { gifts -= cost; elves++; cost = Math.floor(cost * 1.4); draw(); } };
+  setInterval(() => { if (mode === "run") { gifts += elves * mult(); draw(); } }, 1000);
+  draw();
+});
+</script>
