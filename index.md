@@ -5,7 +5,7 @@ show_reading_time: false
 permalink: /
 ---
 
-Hi! My name is Utkarsh Raj.
+Hi! My name is Utkarsh Raj
 
 <div id="eng" style="margin-top:16px;background:#1b222c;border:2px solid #c88a2b;border-radius:10px;padding:10px;color:#f3f4f6;font-family:system-ui,sans-serif;">
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#232b38;padding:8px;border-radius:8px;margin-bottom:8px;">
